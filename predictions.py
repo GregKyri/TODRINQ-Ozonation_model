@@ -22,26 +22,24 @@ from ct_calc import calculate_ct
 # This prevents variables from being overwritten
 MODELS = {
     'CT': {
-        'model': joblib.load("CT Model/xgb_7features_newvol.pkl"),
+        'model': joblib.load("CT Model/xgb_7_newvol_42_15test.pkl"),
         'f_scaler': joblib.load("CT Model/feature_scaler.pkl"),
         't_scaler': joblib.load("CT Model/target_scaler.pkl"),
-        'features': ['Chamber', 'WaterTemperature', 'RFTurbidity', 'FlowRate', 'Ozonedosage', 'ResidenceTime', 'month']
+        'features': ['Chamber', 'WaterTemperature', 'RFTurbidity', 'FlowRate', 'Ozonedosage', 'Residencetime', 'month']
     },
     'Bromate': {
-        'model': joblib.load("Bromate Model/small_ada_bromate_12_newvol_20.pkl.xz"),
+        'model': joblib.load("Bromate Model/ada_bromate_6_42_15.pkl"),
         'f_scaler': joblib.load("Bromate Model/feature_scaler.pkl"),
         't_scaler': joblib.load("Bromate Model/target_scaler.pkl"),
-        'features': ["month", "Chamber", "WaterTemperature", "RFTurbidity", "FlowRate",
-                     "Ozonedosage", "Residencetime", "WaterTemperature_1", "RFturbidity_1",
-                     "FlowRate_1", "Ozonedosage_1", "CT_All"]
+        'features': ["Chamber", "WaterTemperature", "RFTurbidity", "FlowRate",
+                     "Ozonedosage","CT_All"]
     },
     'Coliform': {
-        'model': joblib.load("LogColRemoval/ada_kcol_12_newvol_20.pkl"),
+        'model': joblib.load("LogColRemoval/ada_kcol_7_newvol_ml_42_15.pkl"),
         'f_scaler': joblib.load("LogColRemoval/feature_scaler.pkl"),
         't_scaler': joblib.load("LogColRemoval/target_scaler.pkl"),
-        'features': ["month", "Chamber", "WaterTemperature", "RFTurbidity", "FlowRate",
-                     "Ozonedosage", "Residencetime", "WaterTemperature_1", "RFturbidity_1",
-                     "FlowRate_1", "Ozonedosage_1", "CT_All"]
+        'features': [ "Chamber", "WaterTemperature", "RFTurbidity", "FlowRate",
+                     "Ozonedosage", "CT_All","RFturbidity_1"]
     }
 }
 
